@@ -1,0 +1,89 @@
+FUNCTION_BLOCK "FB_Valvola"
+TITLE = Valvola on/off monostabile con finecorsa
+{ S7_Optimized_Access := 'TRUE' }
+AUTHOR : Standard
+FAMILY : Utenze
+VERSION : 1.0
+//Gestione valvola on/off con elettrovalvola monostabile (diseccitata = chiusa).
+//- Modo automatico/manuale
+//- Finecorsa aperto e chiuso con controllo di discrepanza a tempo
+//- Allarme finecorsa incoerenti (entrambi attivi)
+//Gli allarmi restano memorizzati fino a reset.
+   VAR_INPUT
+      i_xModoManuale : Bool;   // TRUE = manuale, FALSE = automatico
+      i_xCmdAuto : Bool;   // Richiesta apertura in automatico
+      i_xCmdManuale : Bool;   // Richiesta apertura in manuale (da HMI)
+      i_xConsensi : Bool;   // Consensi all'apertura presenti
+      i_xFcAperto : Bool;   // Finecorsa valvola aperta
+      i_xFcChiuso : Bool;   // Finecorsa valvola chiusa
+      i_xReset : Bool;   // Reset allarmi
+      i_tTimeoutMov : Time := T#5S;   // Tempo massimo di manovra
+   END_VAR
+
+   VAR_OUTPUT
+      o_xApri : Bool;   // Comando elettrovalvola
+      o_xAperta : Bool;   // Valvola in posizione aperta
+      o_xChiusa : Bool;   // Valvola in posizione chiusa
+      o_xAllApertura : Bool;   // Allarme mancata apertura
+      o_xAllChiusura : Bool;   // Allarme mancata chiusura
+      o_xAllFinecorsa : Bool;   // Allarme finecorsa incoerenti
+      o_xInAllarme : Bool;   // Almeno un allarme attivo
+   END_VAR
+
+   VAR
+      s_tonApertura {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Timer manovra apertura
+      s_tonChiusura {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Timer manovra chiusura
+      s_xAllApertura : Bool;
+      s_xAllChiusura : Bool;
+      s_xAllFinecorsa : Bool;
+   END_VAR
+
+   VAR_TEMP
+      t_xRichiesta : Bool;
+   END_VAR
+
+
+BEGIN
+	REGION Comando
+	    IF #i_xModoManuale THEN
+	        #t_xRichiesta := #i_xCmdManuale;
+	    ELSE
+	        #t_xRichiesta := #i_xCmdAuto;
+	    END_IF;
+
+	    // Con finecorsa incoerenti la valvola viene portata in posizione di riposo (chiusa)
+	    #o_xApri := #t_xRichiesta AND #i_xConsensi AND NOT #s_xAllFinecorsa;
+	END_REGION
+
+	REGION Controllo posizione
+	    #s_tonApertura(IN := #o_xApri AND NOT #i_xFcAperto,
+	                   PT := #i_tTimeoutMov);
+	    #s_tonChiusura(IN := NOT #o_xApri AND NOT #i_xFcChiuso,
+	                   PT := #i_tTimeoutMov);
+
+	    IF #i_xReset THEN
+	        #s_xAllApertura := FALSE;
+	        #s_xAllChiusura := FALSE;
+	        #s_xAllFinecorsa := FALSE;
+	    END_IF;
+
+	    IF #s_tonApertura.Q THEN
+	        #s_xAllApertura := TRUE;
+	    END_IF;
+	    IF #s_tonChiusura.Q THEN
+	        #s_xAllChiusura := TRUE;
+	    END_IF;
+	    IF #i_xFcAperto AND #i_xFcChiuso THEN
+	        #s_xAllFinecorsa := TRUE;
+	    END_IF;
+	END_REGION
+
+	REGION Uscite
+	    #o_xAperta := #i_xFcAperto AND NOT #i_xFcChiuso;
+	    #o_xChiusa := #i_xFcChiuso AND NOT #i_xFcAperto;
+	    #o_xAllApertura := #s_xAllApertura;
+	    #o_xAllChiusura := #s_xAllChiusura;
+	    #o_xAllFinecorsa := #s_xAllFinecorsa;
+	    #o_xInAllarme := #s_xAllApertura OR #s_xAllChiusura OR #s_xAllFinecorsa;
+	END_REGION
+END_FUNCTION_BLOCK

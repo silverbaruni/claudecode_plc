@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "tia-openness": {
+      "type": "stdio",
+      "command": "${TIA_MCP_EXE:-C:\\Tools\\tiaportal-mcp\\TiaMcpServer.exe}",
+      "args": [
+        "--tia-major-version", "${TIA_VERSION:-21}",
+        "--export-path", "${CLAUDE_PROJECT_DIR:-.}\\export"
+      ],
+      "env": {}
+    }
+  }
+}

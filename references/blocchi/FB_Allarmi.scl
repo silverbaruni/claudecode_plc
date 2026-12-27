@@ -1,0 +1,75 @@
+FUNCTION_BLOCK "FB_Allarmi"
+TITLE = Raccolta allarmi per HMI
+{ S7_Optimized_Access := 'TRUE' }
+AUTHOR : Standard
+FAMILY : Diagnostica
+VERSION : 1.0
+//Raccoglie fino a 128 bit di allarme e li impacchetta in 8 word
+//per gli allarmi discreti dell'HMI (bit n -> word n/16, bit n MOD 16).
+//- Conta gli allarmi attivi
+//- Attiva la sirena alla comparsa di un nuovo allarme, fino a tacitazione
+//L'assegnazione dei bit (numero -> testo HMI) è documentata nel progetto.
+   VAR_INPUT
+      i_xTacitazione : Bool;   // Tacitazione sirena
+   END_VAR
+
+   VAR_OUTPUT
+      o_aWordHmi : Array[0..7] of Word;   // Word allarmi per HMI
+      o_xAllarmePresente : Bool;   // Almeno un allarme attivo
+      o_xSirena : Bool;   // Comando sirena
+      o_iNumAllarmi : Int;   // Numero allarmi attivi
+   END_VAR
+
+   VAR_IN_OUT
+      io_aAllarmi : Array[0..127] of Bool;   // Bit allarme (scritti dalle utenze)
+   END_VAR
+
+   VAR
+      s_aWordPrec : Array[0..7] of Word;   // Word del ciclo precedente
+      s_xNuovoAllarme : Bool;   // Nuovo allarme non tacitato
+   END_VAR
+
+   VAR_TEMP
+      t_iWord : Int;
+      t_iBit : Int;
+      t_wParola : Word;
+      t_iContatore : Int;
+   END_VAR
+
+
+BEGIN
+	REGION Impacchettamento
+	    #t_iContatore := 0;
+
+	    FOR #t_iWord := 0 TO 7 DO
+	        #t_wParola := 16#0;
+
+	        FOR #t_iBit := 0 TO 15 DO
+	            IF #io_aAllarmi[#t_iWord * 16 + #t_iBit] THEN
+	                #t_wParola := #t_wParola OR SHL(IN := WORD#16#1, N := INT_TO_USINT(#t_iBit));
+	                #t_iContatore := #t_iContatore + 1;
+	            END_IF;
+	        END_FOR;
+
+	        // Nuovo allarme: bit attivo ora e non nel ciclo precedente
+	        IF (#t_wParola AND NOT #s_aWordPrec[#t_iWord]) <> 16#0 THEN
+	            #s_xNuovoAllarme := TRUE;
+	        END_IF;
+
+	        #s_aWordPrec[#t_iWord] := #t_wParola;
+	        #o_aWordHmi[#t_iWord] := #t_wParola;
+	    END_FOR;
+	END_REGION
+
+	REGION Sirena
+	    IF #i_xTacitazione OR #t_iContatore = 0 THEN
+	        #s_xNuovoAllarme := FALSE;
+	    END_IF;
+	END_REGION
+
+	REGION Uscite
+	    #o_iNumAllarmi := #t_iContatore;
+	    #o_xAllarmePresente := #t_iContatore > 0;
+	    #o_xSirena := #s_xNuovoAllarme;
+	END_REGION
+END_FUNCTION_BLOCK

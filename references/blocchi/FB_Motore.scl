@@ -1,0 +1,96 @@
+FUNCTION_BLOCK "FB_Motore"
+TITLE = Motore a una velocità (avviamento diretto)
+{ S7_Optimized_Access := 'TRUE' }
+AUTHOR : Standard
+FAMILY : Utenze
+VERSION : 1.0
+//Gestione motore a una velocità con contattore.
+//- Modo automatico/manuale
+//- Consensi di marcia (interblocchi)
+//- Allarme termico (ingresso NC: TRUE = termico OK)
+//- Allarme discrepanza comando/feedback contattore
+//Gli allarmi restano memorizzati fino a causa rimossa + reset.
+   VAR_INPUT
+      i_xModoManuale : Bool;   // TRUE = manuale, FALSE = automatico
+      i_xCmdAuto : Bool;   // Richiesta marcia in automatico
+      i_xCmdManuale : Bool;   // Richiesta marcia in manuale (da HMI)
+      i_xConsensi : Bool;   // Consensi di marcia presenti
+      i_xFeedback : Bool;   // Ritorno contattore
+      i_xTermicoOk : Bool;   // Termico OK (contatto NC)
+      i_xReset : Bool;   // Reset allarmi
+      i_tTimeoutFbk : Time := T#2S;   // Tempo massimo discrepanza comando/feedback
+   END_VAR
+
+   VAR_OUTPUT
+      o_xMarcia : Bool;   // Comando contattore
+      o_xAllTermico : Bool;   // Allarme termico
+      o_xAllFeedback : Bool;   // Allarme mancato feedback
+      o_xInAllarme : Bool;   // Almeno un allarme attivo
+      o_iStato : Int;   // 0 = fermo, 1 = in marcia, 2 = attesa feedback, 9 = allarme
+   END_VAR
+
+   VAR
+      s_tonFeedback {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Timer discrepanza
+      s_xAllTermico : Bool;   // Memoria allarme termico
+      s_xAllFeedback : Bool;   // Memoria allarme feedback
+   END_VAR
+
+   VAR_TEMP
+      t_xRichiesta : Bool;   // Richiesta marcia nel modo attivo
+   END_VAR
+
+
+BEGIN
+	REGION Allarmi
+	    // Reset solo con causa rimossa
+	    IF #i_xReset AND #i_xTermicoOk THEN
+	        #s_xAllTermico := FALSE;
+	    END_IF;
+	    IF #i_xReset THEN
+	        #s_xAllFeedback := FALSE;
+	    END_IF;
+
+	    IF NOT #i_xTermicoOk THEN
+	        #s_xAllTermico := TRUE;
+	    END_IF;
+	END_REGION
+
+	REGION Comando
+	    IF #i_xModoManuale THEN
+	        #t_xRichiesta := #i_xCmdManuale;
+	    ELSE
+	        #t_xRichiesta := #i_xCmdAuto;
+	    END_IF;
+
+	    #o_xMarcia := #t_xRichiesta
+	    AND #i_xConsensi
+	    AND NOT #s_xAllTermico
+	    AND NOT #s_xAllFeedback;
+	END_REGION
+
+	REGION Controllo feedback
+	    // Chiamata incondizionata, una volta per ciclo
+	    #s_tonFeedback(IN := #o_xMarcia XOR #i_xFeedback,
+	                   PT := #i_tTimeoutFbk);
+
+	    IF #s_tonFeedback.Q THEN
+	        #s_xAllFeedback := TRUE;
+	    END_IF;
+	END_REGION
+
+	REGION Uscite
+	    #o_xAllTermico := #s_xAllTermico;
+	    #o_xAllFeedback := #s_xAllFeedback;
+	    #o_xInAllarme := #s_xAllTermico OR #s_xAllFeedback;
+
+	    IF #o_xInAllarme THEN
+	        #o_iStato := 9;
+	    ELSIF #o_xMarcia AND NOT #i_xFeedback THEN
+	        #o_iStato := 2;
+	    ELSIF #o_xMarcia THEN
+	        #o_iStato := 1;
+	    ELSE
+	        #o_iStato := 0;
+	    END_IF;
+	END_REGION
+END_FUNCTION_BLOCK

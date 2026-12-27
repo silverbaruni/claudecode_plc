@@ -1,0 +1,41 @@
+# --- Progetti TIA Portal (binari) ---
+*.ap1[0-9]
+*.ap2[0-9]
+*.al1[0-9]
+*.al2[0-9]
+*.zap1[0-9]
+*.zap2[0-9]
+*.zal1[0-9]
+*.zal2[0-9]
+
+# Cartelle generate da TIA dentro la directory di progetto
+AdditionalFiles/
+IM/
+Logs/
+System/
+TMP/
+UserFiles/
+XRef/
+Vci/
+
+# File temporanei e di lock
+*.tmp
+*.bak
+*.lck
+~$*
+
+# --- Claude Code ---
+.claude/settings.local.json
+.claude/.ultimo_prompt.txt
+
+# --- Python ---
+__pycache__/
+*.pyc
+
+# --- Sistema ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- File esportati da TIA Portal tramite MCP ---
+export/

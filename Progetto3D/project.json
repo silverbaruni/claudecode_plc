@@ -1,0 +1,25 @@
+{
+  "version": 9,
+  "name": "smistamento-alternato",
+  "packages": [
+    "parts/oip.belt-conveyor",
+    "parts/oip.turntable-conveyor",
+    "parts/oip.diverter",
+    "parts/oip.diffuse-sensor",
+    "parts/oip.chain-transfer",
+    "parts/oip.spur-conveyor",
+    "parts/oip.spur-roller-conveyor",
+    "parts/oip.roller-conveyor",
+    "parts/oip.box",
+    "parts/oip.flex-conveyor",
+    "parts/oip.gantry",
+    "parts/oip.agv",
+    "parts/oip.curved-conveyor",
+    "parts/oip.shape",
+    "parts/oip.box-spawner",
+    "parts/oip.despawner",
+    "parts/oip.push-button",
+    "parts/oip.stack-light"
+  ],
+  "scene": "scene.json"
+}

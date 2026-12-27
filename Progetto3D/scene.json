@@ -1,0 +1,510 @@
+{
+  "version": 4,
+  "parts": [
+    {
+      "id": "bld_1",
+      "name": "Building",
+      "locked": true,
+      "type": "building",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "lengthSections": 5,
+        "widthSections": 4,
+        "heightSections": 1,
+        "columnSpacing": 0,
+        "rules": [
+          {
+            "wall": "B",
+            "run": 1,
+            "gap": 1,
+            "count": 2,
+            "start": 1,
+            "doorCount": 1,
+            "trailer": true
+          },
+          {
+            "wall": "B",
+            "run": 1,
+            "gap": 1,
+            "count": 2,
+            "start": 24,
+            "doorCount": 1,
+            "trailer": true
+          },
+          {
+            "wall": "A",
+            "run": 1,
+            "gap": 2,
+            "count": 2,
+            "start": 32,
+            "doorCount": 1,
+            "trailer": true
+          },
+          {
+            "wall": "A",
+            "run": 1,
+            "gap": 2,
+            "count": 2,
+            "start": 28,
+            "doorCount": 1,
+            "trailer": true
+          },
+          {
+            "wall": "dock_door",
+            "run": 1,
+            "gap": 1,
+            "count": 1,
+            "start": 2,
+            "doorCount": 2,
+            "trailer": true
+          }
+        ],
+        "floorVisible": true,
+        "wallsVisible": true,
+        "roofVisible": true,
+        "brightness": 1,
+        "backgroundColor": "#9fb1c4"
+      }
+    },
+    {
+      "id": "pt_1",
+      "type": "part",
+      "packageId": "oip.belt-conveyor",
+      "position": [
+        0,
+        2,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "shapePreset": "custom",
+        "segments": [
+          [
+            8,
+            0
+          ]
+        ],
+        "width": 1.524,
+        "height": 0.17,
+        "standHeight": 2,
+        "fpmUnits": false,
+        "speedFpm": 394,
+        "speed": 1,
+        "accelTime": 0.5,
+        "decelTime": 0.5,
+        "friction": 0.59,
+        "beltColor": "#ffffff",
+        "beltTexture": "standard",
+        "frameRails": true,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.15,
+        "guardOpenings": [],
+        "guardHoles": [],
+        "guardMitres": [],
+        "railCuts": [],
+        "guardExtents": [],
+        "legs": true,
+        "legRests": [],
+        "tailLeg": true,
+        "tailLegOffset": 0.15,
+        "tailLegClearance": 1,
+        "headLeg": true,
+        "headLegOffset": 0.15,
+        "headLegClearance": 1,
+        "middleLegs": true,
+        "legSpacing": 3.05,
+        "exclusionStart": 0,
+        "exclusionEnd": 0,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "%QX0.0",
+        "runningTag": "",
+        "speedAt30": 2,
+        "speedAt30Fpm": 394,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pt_2",
+      "name": "DIV-A",
+      "type": "part",
+      "packageId": "oip.diverter",
+      "position": [
+        4.062933746684329,
+        2,
+        -1.7000000000000002
+      ],
+      "rotationY": 3.141592653589793,
+      "params": {
+        "diverted": false,
+        "divertTime": 0.25,
+        "divertDistance": 1.3,
+        "standHeight": 2,
+        "tag": "%QX0.2"
+      }
+    },
+    {
+      "id": "pt_3",
+      "name": "DIV-B",
+      "type": "part",
+      "packageId": "oip.diverter",
+      "position": [
+        6.081533490225503,
+        2,
+        1.7
+      ],
+      "rotationY": 0,
+      "params": {
+        "diverted": false,
+        "divertTime": 0.6,
+        "divertDistance": 1.3,
+        "standHeight": 2,
+        "tag": "%QX0.1"
+      }
+    },
+    {
+      "id": "pt_4",
+      "type": "part",
+      "packageId": "oip.belt-conveyor",
+      "position": [
+        6.032030241423972,
+        2,
+        -0.7799999999999998
+      ],
+      "rotationY": 1.5707963267948966,
+      "params": {
+        "shapePreset": "custom",
+        "segments": [
+          [
+            3,
+            0
+          ]
+        ],
+        "width": 1.524,
+        "height": 0.17,
+        "standHeight": 2,
+        "fpmUnits": false,
+        "speedFpm": 394,
+        "speed": 2,
+        "accelTime": 0.5,
+        "decelTime": 0.5,
+        "friction": 0.59,
+        "beltColor": "#ffffff",
+        "beltTexture": "standard",
+        "frameRails": true,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.15,
+        "guardOpenings": [],
+        "guardHoles": [],
+        "guardMitres": [],
+        "railCuts": [],
+        "guardExtents": [],
+        "legs": true,
+        "legRests": [],
+        "tailLeg": true,
+        "tailLegOffset": 0.15,
+        "tailLegClearance": 1,
+        "headLeg": true,
+        "headLegOffset": 0.15,
+        "headLegClearance": 1,
+        "middleLegs": true,
+        "legSpacing": 3.05,
+        "exclusionStart": 0,
+        "exclusionEnd": 0,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "",
+        "runningTag": "",
+        "speedAt30": 2,
+        "speedAt30Fpm": 394,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pt_5",
+      "type": "part",
+      "packageId": "oip.belt-conveyor",
+      "position": [
+        4.071933746684328,
+        2,
+        0.7800000000000002
+      ],
+      "rotationY": -1.5707963267948966,
+      "params": {
+        "shapePreset": "custom",
+        "segments": [
+          [
+            3,
+            0
+          ]
+        ],
+        "width": 1.524,
+        "height": 0.17,
+        "standHeight": 2,
+        "fpmUnits": false,
+        "speedFpm": 394,
+        "speed": 2,
+        "accelTime": 0.5,
+        "decelTime": 0.5,
+        "friction": 0.59,
+        "beltColor": "#ffffff",
+        "beltTexture": "standard",
+        "frameRails": true,
+        "leftGuard": true,
+        "rightGuard": true,
+        "guardHeight": 0.15,
+        "guardOpenings": [],
+        "guardHoles": [],
+        "guardMitres": [],
+        "railCuts": [],
+        "guardExtents": [],
+        "legs": true,
+        "legRests": [],
+        "tailLeg": true,
+        "tailLegOffset": 0.15,
+        "tailLegClearance": 1,
+        "headLeg": true,
+        "headLegOffset": 0.15,
+        "headLegClearance": 1,
+        "middleLegs": true,
+        "legSpacing": 3.05,
+        "exclusionStart": 0,
+        "exclusionEnd": 0,
+        "speedTag": "",
+        "speedFpmTag": "",
+        "runTag": "",
+        "runningTag": "",
+        "speedAt30": 2,
+        "speedAt30Fpm": 394,
+        "velocityTag": "",
+        "inchesPerPulse": 1,
+        "pulseTag": "",
+        "encoderTag": ""
+      }
+    },
+    {
+      "id": "pt_6",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        4.0699337466843275,
+        1.98,
+        -0.8190000000000001
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 1.564,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "%IX0.2"
+      }
+    },
+    {
+      "id": "pt_7",
+      "type": "part",
+      "packageId": "oip.box-spawner",
+      "position": [
+        0.6,
+        2.46,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "boxesPerMinute": 20,
+        "fixedRate": true,
+        "product": "oip.box",
+        "productSettings": "",
+        "boxColor": "#ffffff",
+        "boxColors": "",
+        "mixAttribute": "",
+        "mixValues": "",
+        "randomColors": false,
+        "length": 0.6,
+        "width": 0.4,
+        "height": 0.4,
+        "randomSize": false,
+        "mass": 10,
+        "turn": 0,
+        "turnSpread": 0,
+        "disable": false,
+        "release": "interval",
+        "keepSpacing": false,
+        "conveyorId": "",
+        "runTag": "",
+        "countTag": ""
+      }
+    },
+    {
+      "id": "pt_8",
+      "type": "part",
+      "packageId": "oip.despawner",
+      "position": [
+        9,
+        2,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 2,
+        "height": 1,
+        "countOnly": "",
+        "showReadout": true,
+        "countTag": "",
+        "rateTag": "",
+        "cycleTag": "",
+        "blockTag": ""
+      }
+    },
+    {
+      "id": "pt_9",
+      "type": "part",
+      "packageId": "oip.despawner",
+      "position": [
+        6.004279638629285,
+        2,
+        -4.75
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 2,
+        "height": 1,
+        "countOnly": "",
+        "showReadout": true,
+        "countTag": "",
+        "rateTag": "",
+        "cycleTag": "",
+        "blockTag": ""
+      }
+    },
+    {
+      "id": "pt_10",
+      "type": "part",
+      "packageId": "oip.despawner",
+      "position": [
+        4.047221566960087,
+        2,
+        4.75
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 2,
+        "width": 2,
+        "height": 1,
+        "countOnly": "",
+        "showReadout": true,
+        "countTag": "",
+        "rateTag": "",
+        "cycleTag": "",
+        "blockTag": ""
+      }
+    },
+    {
+      "id": "pt_11",
+      "name": "Start",
+      "type": "part",
+      "packageId": "oip.push-button",
+      "position": [
+        1.5,
+        1.8,
+        1.6
+      ],
+      "rotationY": 0,
+      "params": {
+        "emergencyStop": false,
+        "text": "START",
+        "buttonColor": "#1e8e3e",
+        "momentary": true,
+        "startPressed": false,
+        "startStruck": false,
+        "normallyClosed": false,
+        "lampSource": "press",
+        "tag": "%IX0.0",
+        "lampTag": ""
+      }
+    },
+    {
+      "id": "pt_12",
+      "name": "Stop",
+      "type": "part",
+      "packageId": "oip.push-button",
+      "position": [
+        2.3,
+        1.8,
+        1.6
+      ],
+      "rotationY": 0,
+      "params": {
+        "emergencyStop": false,
+        "text": "STOP",
+        "buttonColor": "#b3140f",
+        "momentary": true,
+        "startPressed": false,
+        "startStruck": false,
+        "normallyClosed": false,
+        "lampSource": "press",
+        "tag": "%IX0.1",
+        "lampTag": ""
+      }
+    },
+    {
+      "id": "pt_13",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        6.08,
+        1.98,
+        0.8190000000000001
+      ],
+      "rotationY": 3.141592653589793,
+      "params": {
+        "maxRange": 1.564,
+        "mode": "diffuse",
+        "showBeam": true,
+        "normallyClosed": false,
+        "mark": "",
+        "tag": "%IX0.3"
+      }
+    },
+    {
+      "id": "pt_14",
+      "type": "part",
+      "packageId": "oip.stack-light",
+      "position": [
+        1.0626085957975757,
+        2.0618511427791395,
+        2.1591479758030534
+      ],
+      "rotationY": 0,
+      "params": {
+        "segments": 3,
+        "value": 1,
+        "tag": ""
+      }
+    }
+  ],
+  "plcs": [
+    {
+      "name": "PLC1",
+      "runsOn": "plc",
+      "protocol": "serve",
+      "connect": true
+    }
+  ]
+}
